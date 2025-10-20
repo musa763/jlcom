@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JLCOM IT SOLUTIONS &amp; SECURITY SYSTEMS LTD</title>
+  <meta name="description" content="JLCOM IT SOLUTIONS & SECURITY SYSTEMS LTD — Electronics | Camera Installation | Software & Hardware. Kampala-based. Contact for CCTV, networking, repairs and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071018; --card:#0f1920; --muted:#9aa8b2; --accent:#ff7a00; --glass:rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(180deg,#03121a 0%, #071018 100%);color:#eaf6ff}
+    a{color:inherit}
+
+    /* Header */
+    header{position:fixed;left:0;right:0;top:0;z-index:40;background:linear-gradient(180deg, rgba(1,6,10,0.7), rgba(1,6,10,0.35));backdrop-filter: blur(6px);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb36b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#071018}
+    .company{font-weight:700}
+    nav a{margin-left:18px;font-weight:600;opacity:0.95;text-decoration:none}
+
+    /* Hero */
+    main{padding-top:110px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;padding:48px 28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:16px;box-shadow:0 8px 40px rgba(2,6,10,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .hero h1{font-size:30px;margin:0 0 6px;color:var(--accent)}
+    .hero p{color:var(--muted);line-height:1.5}
+
+    /* Owner card */
+    .owner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px}
+    .owner img{width:140px;height:180px;border-radius:14px;object-fit:cover;border:4px solid rgba(255,255,255,0.04)}
+    .owner h3{margin:10px 0 2px}
+    .owner small{color:var(--muted)}
+
+    /* Services grid */
+    .services{padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .service{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);overflow:hidden}
+    .service h3{color:var(--accent);margin:0 0 8px}
+    .service p{color:var(--muted);font-size:14px}
+
+    .service-gallery{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .service-gallery img{width:calc(50% - 5px);height:110px;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.6);transition:transform .35s ease}
+    .service-gallery img:hover{transform:translateY(-6px) scale(1.03)}
+
+    /* Upload / Products */
+    .uploader{padding:28px}
+    .upload-box{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .fields{display:flex;gap:12px;flex-wrap:wrap}
+    input[type="text"], textarea{background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:#eaf6ff;padding:10px;border-radius:8px;width:100%}
+    .btn{padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:#071018;font-weight:700;cursor:pointer}
+
+    .product-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+    .product-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:12px;border-radius:12px}
+    .product-card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .product-card h4{margin:8px 0 4px}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* Contact & social */
+    footer{margin-top:40px;padding:26px 28px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border-top:1px solid rgba(255,255,255,0.02)}
+    .contact-grid{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .address p{color:var(--muted);margin:6px 0}
+
+    .socials{display:flex;gap:10px;flex-wrap:wrap}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);text-decoration:none;color:#eaf6ff;font-weight:600}
+
+    /* Small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      header{padding:12px 16px}
+    }
+
+    /* Animations & reveal */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* floating badge */
+    .whatsapp-fab{position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,#25D366,#01A850);padding:12px 14px;border-radius:999px;color:white;font-weight:700;box-shadow:0 8px 30px rgba(1,10,10,0.6);z-index:60;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">JLC</div>
+      <div>
+        <div class="company">JLCOM IT SOLUTIONS &amp; SECURITY SYSTEMS LTD</div>
+        <div style="font-size:12px;color:var(--muted)">E_M PLAZA Building · Room No: 301/303 · Kampala city (along Kampala Rd)</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#upload">Upload</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card reveal">
+        <h1>Reliable Electronics • CCTV Installation • Software & Hardware</h1>
+        <p>We design, install and maintain secure camera systems, sell quality electronics and provide full software & hardware support for homes and businesses across Kampala.</p>
+
+        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#contact">Request Quote</a>
+          <a class="btn" onclick="document.getElementById('uploadName').scrollIntoView({behavior:'smooth'})">Upload Product</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted)">
+          <strong>Why choose JLCOM?</strong>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>On-site CCTV design & professional installation</li>
+            <li>Fast hardware repairs & component sourcing</li>
+            <li>Licensed software installation & network setup</li>
+            <li>After-sale support and maintenance</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="hero-card owner reveal">
+        <!-- Owner image: replace src with owner's photo -->
+        <img src="1.jpeg" alt="Owner photo" />
+        <h3>Owner: Eng.Joel</h3>
+        <small>Founder &amp; Lead Technician</small>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px">5+ years experience in IT systems, CCTV design and electronics distribution. Certified in network & security installations.</p>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <a class="social" href="#contact" style="text-decoration:none;color:var(--muted)">Email</a>
+          <a class="social" href="#contact" style="text-decoration:none;color:var(--muted)">Call</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+      <!-- Electronics Sales -->
+      <article class="service reveal">
+        <h3>Electronics Sales</h3>
+        <p>We stock consumer electronics: smartphones, laptops, routers, home audio, power backups, and genuine accessories. Warranties available on selected items.</p>
+        <div class="service-gallery" aria-hidden="false">
+          <img src="https://thetechteam.com.au/wp-content/uploads/2024/12/AVEcca7TuDmt8wjaFZPkzj-1200-80.jpg" alt="smartphones" />
+          <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRnk0B6w2j6xwoAvmY6OYe3iWIH1BcRnYBOQ2uHyu75a7FRfD4pYltI7rXOP1bsqDE15SxEoyRfmnjrbyuxmLW18eDNrpGeA_kKMoGnvU8vbWISkifzgjNik5Hy2vnG&usqp=CAc" alt="laptop" />
+          <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ0EABQKj81ATn9Ap8Bt129HpIwkMVi6mT3qRNPwym3sFSfJFwRWCEQM7EGX8NCG2I85xfWx_ojsFeQ8BCCfL2a_qpx-AChX1bC2LIQvX15WHtdDwTIieQiK40jQ-duY836PlvGBSqOWg&usqp=CAc" alt="power backup" />
+          <img src="https://i.ebayimg.com/images/g/CiQAAeSw9ERoqPGS/s-l1600.webp" alt="headphones" />
+        </div>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px">Sample brands: Samsung, Lenovo, HP, Sony, TP-Link — we can order special items on request.</p>
+      </article>
+
+      <!-- Camera Installation -->
+      <article class="service reveal">
+        <h3>Camera Installation & Security Systems</h3>
+        <p>Design & install wired and wireless CCTV solutions, DVR/NVR systems, remote viewing setup, and access control. We do residential and commercial installations.</p>
+        <div class="service-gallery">
+          <img src="https://www.dtell.in/images/cctv-camera-installation-2.jpg" alt="cctv1" />
+          <img src="https://www.barrybros.com/wp-content/uploads/2022/07/Depositphotos_282950500_S.jpg" alt="cctv2" />
+          <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSWwNXPvNnajByi-J5yrkMfTSfkDpKnd45YI-IYLZL1GfMvRsbfBYxGTn_O_WyuUFRjPCl99q9q46UMqNlCS_ySf7LJZmPplgGsTpI6xWD1" alt="nvr" />
+          <img src="https://images.unsplash.com/photo-1589935447067-5531094415d1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8OXx8c2VjdXJpdHklMjBjYW1lcmF8ZW58MHx8MHx8&w=1000&q=80" alt="installation" />
+        </div>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px">We provide site surveys, CCTV system design, cable management, and live remote monitoring setup (phone & web).</p>
+      </article>
+
+      <!-- Software Services -->
+      <article class="service reveal">
+        <h3>Software Services</h3>
+        <p>OS installation, software licensing & updates, custom small-business software installations, antivirus & endpoint protection, and system optimization.</p>
+        <div class="service-gallery">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="software1" />
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="installation" />
+          <img src="https://img.freepik.com/premium-photo/digital-data-network-connection-laptop-screen-big-data-analysis-generative-ai_77190-10703.jpg" alt="support" />
+          <img src="https://img.freepik.com/premium-photo/digital-data-network-connection-laptop-screen-big-data-analysis-generative-ai_77190-10493.jpg" alt="cybersecurity" />
+        </div>
+      </article>
+
+      <!-- Hardware Solutions -->
+      <article class="service reveal">
+        <h3>Hardware Repairs & Upgrades</h3>
+        <p>Component-level diagnosis, laptop & desktop repairs, data recovery, upgrades (RAM, SSD), and preventive maintenance for businesses.</p>
+        <div class="service-gallery">
+          <img src="data:image/jpeg;base64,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" alt="repair1" />
+          <img src="https://t3.ftcdn.net/jpg/07/31/27/98/240_F_731279801_s8IxVBUAxFb2uU8C5eb6cG9dXg2I7gkf.jpg" alt="diagnostics" />
+          <img src="https://i.ytimg.com/vi/YWoesdg6YNw/maxresdefault.jpg" alt="components" />
+          <img src="https://static.vecteezy.com/system/resources/thumbnails/024/942/999/small_2x/carpenter-workshop-old-fashioned-tools-leather-apron-messy-workbench-creativity-generated-by-ai-free-photo.jpg" alt="workbench" />
+        </div>
+      </article>
+    </section>
+
+    <!-- PORTFOLIO (larger gallery) -->
+    <section id="portfolio" style="padding:18px 28px">
+      <div class="hero-card reveal">
+        <h2 style="color:var(--accent);margin-top:0">Project Portfolio</h2>
+        <p style="color:var(--muted);margin-bottom:12px">Selected installations, complete system builds and retail displays. Click any image to open full size.</p>
+        <div class="product-gallery" id="portfolioGrid">
+          <!-- sample cards generated by JS (or you can paste real project images) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section id="upload" class="uploader">
+      <div class="upload-box reveal">
+        <h2 style="margin-top:0;color:var(--accent)">Upload a Product / Project</h2>
+        <p style="color:var(--muted);margin-top:6px">Add product details and up to 6 images. These will appear in the online portfolio (client-side demo). For permanent storage we can add a backend and database.</p>
+        <div class="fields">
+          <input type="text" id="uploadName" placeholder="Product or Project Name" />
+          <input type="text" id="uploadCategory" placeholder="Category (e.g. Cameras, Laptops, Installation)" />
+          <textarea id="uploadDesc" rows="3" placeholder="Short description"></textarea>
+          <input type="file" id="uploadImages" accept="image/*" multiple />
+          <div style="width:100%;display:flex;gap:10px">
+            <button class="btn" onclick="addToPortfolio()">Add to Portfolio</button>
+            <button class="btn" style="background:#1c2b36" onclick="clearUpload()">Clear</button>
+          </div>
+        </div>
+
+        <div id="uploadPreview" style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:18px 28px">
+      <div class="hero-card reveal">
+        <h2 style="color:var(--accent);margin-top:0">Contact & Location</h2>
+        <div class="contact-grid">
+          <div class="address">
+            <p><strong>JLCOM IT SOLUTIONS &amp; SECURITY SYSTEMS LTD</strong></p>
+            <p>E_M PLAZA Building · Room No: 301/303</p>
+            <p>Kampala City (along Kampala Rd)</p>
+            <p style="margin-top:10px;color:var(--muted)"><strong>Phone:</strong> +256 753936516 &nbsp;|&nbsp; <strong>Email:</strong>jelcomi203@gmail.com </p>
+            <div style="margin-top:8px">
+              <strong>Office hours:</strong>
+              <p style="color:var(--muted);margin:6px 0">Mon - Sat: 8:00 AM - 6:00 PM (By appointment on Sunday)</p>
+            </div>
+
+            <div style="margin-top:12px">
+              <strong>Social</strong>
+              <div class="socials" style="margin-top:8px">
+                <a href="https://facebook.com/@jlcomsolutions & security systems Ltd" target="_blank">Facebook</a>
+                <a href="https://tiktok.com/@magoma108" target="_blank">TikTok</a>
+                <a href="https://wa.me/256753936516" target="_blank">WhatsApp</a>
+                <a href="https://youtube.com/@jelcomITsolutions" target="_blank">YouTube</a>
+                <a href="https://instagram.com/" target="_blank">Instagram</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="min-height:200px">
+            <!-- map embed (replace query to fine tune location) -->
+            <iframe
+              width="100%" height="240" style="border:0;border-radius:10px;" loading="lazy"
+              src="https://www.google.com/maps?q=E_M+PLAZA+Kampala&output=embed"></iframe>
+
+            <p style="color:var(--muted);font-size:13px;margin-top:8px">For installations we offer on-site surveys. Call to schedule a free site visit within Kampala.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="color:var(--muted)">© 2025 JLCOM IT SOLUTIONS &amp; SECURITY SYSTEMS LTD · Designed by Alhajji Musa 0701681973</div>
+      <div style="display:flex;gap:10px">
+        <a class="socials" href="mailto:jelcomi203@gmail.com">Email Us</a>
+        <a class="socials" href="tel:+256753936516">Call Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-fab" href="https://wa.me/256753936516" target="_blank">WhatsApp</a>
+
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target);} });
+    },{threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Portfolio dynamic insert
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    function makeCard(name,desc,images){
+      const card = document.createElement('div'); card.className='product-card';
+      card.innerHTML = `
+        <img src="${images[0]}" alt="${name}" onclick="openLightbox('${images[0]}')">
+        <h4>${name}</h4>
+        <div class='meta'>${desc}</div>
+      `;
+      portfolioGrid.appendChild(card);
+    }
+
+    // sample initial projects
+    const sample = [
+      {name:'Office CCTV - Nakawa',desc:'Complete 8-camera NVR system with remote viewing',images:['https://images.unsplash.com/photo-1582719478171-6c5d6a4d7e01?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder']},
+      {name:'Retail Display - Kampala Mall',desc:'POS & network cabling with backup power',images:['https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder']}
+    ];
+    sample.forEach(s=>makeCard(s.name,s.desc,s.images));
+
+    // upload handling (client-side only demo)
+    function addToPortfolio(){
+      const name = document.getElementById('uploadName').value || 'Untitled';
+      const cat = document.getElementById('uploadCategory').value || '';
+      const desc = (document.getElementById('uploadDesc').value || '') + (cat? ' · '+cat:'');
+      const files = document.getElementById('uploadImages').files;
+      if(!files || files.length===0){alert('Please choose at least one image.');return}
+      const images = [];
+      const readers = [];
+      for(let i=0;i<files.length && i<6;i++){
+        const fr = new FileReader();
+        readers.push(new Promise(res=>{fr.onload = ()=>{images.push(fr.result);res();};fr.readAsDataURL(files[i]);}));
+      }
+      Promise.all(readers).then(()=>{
+        makeCard(name,desc,images);
+        // preview small
+        document.getElementById('uploadPreview').innerHTML = images.slice(0,6).map(u=>`<img src="${u}" style='width:120px;height:80px;object-fit:cover;border-radius:6px'>`).join('');
+        // clear form
+        document.getElementById('uploadName').value='';document.getElementById('uploadCategory').value='';document.getElementById('uploadDesc').value='';document.getElementById('uploadImages').value='';
+        alert('Added to portfolio (client-side). For permanent storage we can connect a backend & DB.');
+      });
+    }
+    function clearUpload(){document.getElementById('uploadName').value='';document.getElementById('uploadCategory').value='';document.getElementById('uploadDesc').value='';document.getElementById('uploadImages').value='';document.getElementById('uploadPreview').innerHTML='';}
+
+    function openLightbox(src){
+      const w = window.open('','_blank');
+      w.document.write(`<img src="${src}" style="max-width:100%;height:auto;display:block;margin:0 auto">`);
+    }
+
+    // make images clickable in service galleries to open lightbox
+    document.addEventListener('click', (e)=>{
+      if(e.target.tagName==='IMG' && e.target.closest('.service')){ openLightbox(e.target.src); }
+    });
+  </script>
+</body>
+</html>
